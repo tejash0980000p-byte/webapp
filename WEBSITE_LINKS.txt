@@ -1,0 +1,54 @@
+================================================================================
+AADYA AC PARTY HALL - OFFICIAL WEB APPLICATION LINKS & DIRECTORY
+================================================================================
+Developer:  Tejash (Department of Computer Science & Information Technology)
+Client:     Arya's Father (Proprietor, Aadya AC Party Hall)
+Location:   Sanjay Nagar, Bengaluru, Karnataka
+Capacity:   Strict 150 Guests Seated
+
+--------------------------------------------------------------------------------
+1. ONLINE REPOSITORY & CLOUD LINKS
+--------------------------------------------------------------------------------
+* Official GitHub Repository:
+  https://github.com/tejash0980000p-byte/webapp
+
+* Direct ZIP Archive Download (GitHub Latest Master):
+  https://github.com/tejash0980000p-byte/webapp/archive/refs/heads/main.zip
+
+* 1-Click Vercel Cloud Deployment:
+  https://vercel.com/new/git/external?repository-url=https://github.com/tejash0980000p-byte/webapp
+
+* Venue Google Maps Navigation Pin:
+  https://maps.app.goo.gl/VdScCf5Y9qzWamcB6?g_st=aw
+
+* Direct WhatsApp Concierge Chat:
+  https://wa.me/919876543210?text=Hello%20Aadya's%20Party%20Hall,%20I%20would%20like%20to%20inquire%20about%20booking
+
+--------------------------------------------------------------------------------
+2. LOCAL MULTI-PAGE DIRECTORY (Open in any Browser)
+--------------------------------------------------------------------------------
+* Home Portal:              index.html
+* The Space & Architecture: space.html
+* Celebrations Catalog:     celebrations.html
+* Visual Photo Gallery:     gallery.html
+* Catering & Decor Menus:   packages.html
+* Real-Time Cost Estimator: calculator.html
+* Online Reservation Form:  booking.html
+* Location & Hours Guide:   contact.html
+* Interactive Links Hub:    WEBSITE_LINKS.html
+
+--------------------------------------------------------------------------------
+3. PROJECT DOCUMENTATION & TEST REPORTS
+--------------------------------------------------------------------------------
+* Client Requirements:      CLIENT_REQUIREMENTS.md
+* 20 Test Cases Report:     TEST_CASES_REPORT.md  (and test_report.html)
+* Step-by-Step Prompts Log: DEVELOPMENT_PROMPTS_LOG.md
+* Project Architecture:     PROJECT_OVERVIEW.md
+* System Readme:            README.md
+
+--------------------------------------------------------------------------------
+4. HOW TO RUN LOCALLY
+--------------------------------------------------------------------------------
+Double-click "START_WEBSITE.bat" or "index.html" to open the website instantly.
+No database or node installation required!
+================================================================================

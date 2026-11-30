@@ -1,0 +1,3 @@
+@echo off
+echo Opening Aadya AC Party Hall Web Application...
+start index.html
