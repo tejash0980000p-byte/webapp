@@ -4,8 +4,7 @@
 **Client Organization:** Aadya AC Party Hall, Sanjay Nagar, Bengaluru  
 **Client Representative:** Arya's Father (Proprietor & Managing Director)  
 **Lead Developer / Student:** Tejash (Department of Computer Science & Information Technology)  
-**Academic Coursework:** Web Applications & Information Systems Practicum  
-**Academic Year / Semester:** 2026 / Academic Evaluation Cycle  
+**Live Production URL:** [https://webapp-rfei.vercel.app/](https://webapp-rfei.vercel.app/)  
 **Project Repository:** [github.com/tejash0980000p-byte/webapp](https://github.com/tejash0980000p-byte/webapp)  
 **Official Venue Location:** [Google Maps Pin](https://maps.app.goo.gl/VdScCf5Y9qzWamcB6?g_st=aw)  
 

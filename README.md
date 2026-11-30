@@ -1,5 +1,7 @@
 # Aadya's Party Hall - Banquet Management & Booking Web Application
 
+**Live Production Website:** [https://webapp-rfei.vercel.app/](https://webapp-rfei.vercel.app/)  
+**GitHub Repository:** [https://github.com/tejash0980000p-byte/webapp](https://github.com/tejash0980000p-byte/webapp)  
 **Author:** Tejash (CS & IT Department)  
 **Client:** Arya's Father (Proprietor, Aadya's Party Hall)  
 **Venue Location:** [Google Maps Location](https://maps.app.goo.gl/VdScCf5Y9qzWamcB6?g_st=aw)  

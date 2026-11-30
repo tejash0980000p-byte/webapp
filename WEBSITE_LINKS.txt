@@ -7,8 +7,11 @@ Location:   Sanjay Nagar, Bengaluru, Karnataka
 Capacity:   Strict 150 Guests Seated
 
 --------------------------------------------------------------------------------
-1. ONLINE REPOSITORY & CLOUD LINKS
+1. ONLINE REPOSITORY & LIVE CLOUD DEPLOYMENT
 --------------------------------------------------------------------------------
+* Official Live Production Website (Vercel):
+  https://webapp-rfei.vercel.app/
+
 * Official GitHub Repository:
   https://github.com/tejash0980000p-byte/webapp
 
