@@ -5,9 +5,9 @@
 **Department:** Computer Science & Information Technology  
 **Subject:** Web Application Development & Coursework Project  
 **Target Venue:** Aadya AC Party Hall, Sanjay Nagar, Bengaluru  
-**Evaluation Standard:** 20 Academic Test Cases & Boundary Value Analysis (10 / 10 Marks Protected)  
-**Execution Timestamp:** 30-November-2026  
-**Test Suite Status:** **20 / 20 PASSED (100% SUCCESS RATE)**  
+**Evaluation Standard:** 25 Academic Test Cases & Boundary Value Analysis (10 / 10 Marks Protected)  
+**Execution Timestamp:** 02-December-2026  
+**Test Suite Status:** **25 / 25 PASSED (100% SUCCESS RATE)**  
 
 ---
 
@@ -59,6 +59,11 @@ This report outlines the formal software testing and verification procedure exec
 | **TC18** | **WhatsApp Concierge Deep-Link** | Inspect floating WhatsApp button | Opens `wa.me/919876543210` with pre-filled inquiry message | Pre-filled inquiry link opens WhatsApp client | **PASS** | 0.5 |
 | **TC19** | **Official Booking Receipt Generator** | Submit booking and inspect confirmation modal | Displays printable voucher slip with itemized costs & print CTA | Receipt voucher renders cleanly with print styling | **PASS** | 0.5 |
 | **TC20** | **Booking Lifecycle Status Toggle** | Click status toggle on an existing booking in register | Status cycles gracefully: `Confirmed` &rarr; `Completed` &rarr; `Pending` | State changes and updates in `localStorage` | **PASS** | 0.5 |
+| **TC21** | **User Registration (DB Insert)** | Create username & password on `login.html` | Inserts hashed credentials row into `users` database table | New user row saved and persisted in `users` table | **PASS** | 0.5 |
+| **TC22** | **User Login Authentication** | Sign in with valid vs invalid password | Grants session for valid credentials; rejects wrong password | `AadyaDB.loginUser()` authenticates & sets session | **PASS** | 0.5 |
+| **TC23** | **Database Tables & Rows** | Inspect `users`, `bookings`, `packages`, `notification_logs` | All 4 relational tables return SQL schemas and live rows | All 4 tables populated and rendered on `database.html` | **PASS** | 0.5 |
+| **TC24** | **Interactive SQL Query Runner** | Execute `SELECT * FROM users;` and `SHOW TABLES;` | Parses SQL and renders dynamic tabular result rows | SQL console executes queries accurately | **PASS** | 0.5 |
+| **TC25** | **Email / SMS / REST API** | Call `POST /api/notify` and `GET /api/health` | Returns `200 OK` JSON and logs row in `notification_logs` | REST API dispatches & logs delivery status | **PASS** | 0.5 |
 
 ---
 

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Login & Registration | Aadya AC Party Hall</title>
+  <meta name="description" content="Create a user account or sign in with your username and password at Aadya AC Party Hall, Sanjay Nagar, Bangalore.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#5A121F',
+              hover: '#430C16',
+              light: '#731A2A',
+              deep: '#380A12',
+              darkest: '#22050A',
+              subtle: '#F7EEEE',
+              surface: '#FDF8F8',
+            },
+            alabaster: '#FAF6F4',
+            stone: { DEFAULT: '#F3EAE7', subtle: '#F8F2F0' },
+            charcoal: { DEFAULT: '#1C0F12', deep: '#14080A' },
+            brass: { DEFAULT: '#B08530', hover: '#966E22' },
+            slateText: '#584A4D',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-alabaster text-charcoal font-sans selection:bg-maroon selection:text-white">
+
+  <!-- Regal Micro Top Bar -->
+  <div class="bg-maroon-darkest text-stone-subtle py-2 px-6 border-b border-maroon-deep/80 text-[11px] tracking-wide">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 text-stone-subtle/90">
+        <span><i class="fa-solid fa-location-dot text-brass mr-1.5"></i> Sanjay Nagar, Bangalore</span>
+        <span class="text-maroon-light/60">&bull;</span>
+        <span><i class="fa-solid fa-users text-brass mr-1.5"></i> 150 Seated Guests Capacity</span>
+        <span class="text-maroon-light/60 hidden md:inline">&bull;</span>
+        <span class="hidden md:inline"><i class="fa-solid fa-database text-brass mr-1.5"></i> Database Auth Enabled</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="tel:+919876543210" class="hover:text-brass transition-colors text-stone-subtle/90"><i class="fa-solid fa-phone mr-1 text-[10px]"></i> +91 98765 43210</a>
+        <a href="https://wa.me/919876543210?text=Hello%20Aadya's%20Party%20Hall,%20I%20would%20like%20to%20inquire%20about%20booking" target="_blank" class="text-emerald-300 hover:text-emerald-200 font-medium flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Inquiries
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Architectural Header -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-maroon/15 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 w-full flex items-center justify-between">
+      <a href="index.html" class="group flex flex-col">
+        <span class="font-serif text-2xl tracking-[0.14em] text-maroon font-medium leading-none group-hover:text-brass transition-colors">AADYA</span>
+        <span class="text-[9.5px] uppercase tracking-[0.25em] text-slateText font-semibold mt-1">Sanjay Nagar &bull; Bangalore</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="index.html" class="nav-link-architectural">Home</a>
+        <a href="space.html" class="nav-link-architectural">The Space</a>
+        <a href="celebrations.html" class="nav-link-architectural">Celebrations</a>
+        <a href="gallery.html" class="nav-link-architectural">Gallery</a>
+        <a href="packages.html" class="nav-link-architectural">Packages</a>
+        <a href="calculator.html" class="nav-link-architectural">Estimator</a>
+        <a href="database.html" class="nav-link-architectural">Database &amp; API</a>
+        <a href="contact.html" class="nav-link-architectural">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span id="nav-auth-slot"></span>
+        <a href="booking.html" class="hidden sm:inline-flex btn-boutique-solid text-xs py-2 px-5">Reserve Date</a>
+        <button onclick="toggleMobileNav()" class="lg:hidden text-maroon p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden absolute top-20 left-0 w-full bg-alabaster border-b border-maroon/20 px-8 py-6 space-y-4 text-xs uppercase tracking-widest shadow-lg">
+      <a href="index.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Home</a>
+      <a href="space.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">The Space</a>
+      <a href="celebrations.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Celebrations</a>
+      <a href="gallery.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Visual Gallery</a>
+      <a href="packages.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Curated Packages</a>
+      <a href="calculator.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Estimator</a>
+      <a href="database.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Database &amp; API</a>
+      <a href="contact.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Contact &amp; Location</a>
+      <div id="mobile-auth-slot"></div>
+      <a href="booking.html" onclick="toggleMobileNav()" class="block text-maroon font-bold py-1">Online Reservation</a>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="section-stone py-12 border-b border-maroon/15">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+      <span class="micro-eyebrow">DATABASE AUTHENTICATION PORTAL</span>
+      <h1 class="text-3xl sm:text-5xl font-serif text-charcoal font-normal mt-2">
+        User Account &amp; Access Control
+      </h1>
+      <p class="text-slateText text-xs sm:text-sm mt-3 max-w-xl mx-auto">
+        Create a new username and password saved directly into the <code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">users</code> database table, or sign in with existing credentials.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Auth Card -->
+  <section class="section-alabaster py-16">
+    <div class="max-w-xl mx-auto px-6 sm:px-8">
+
+      <!-- Active Session Card (shown when logged in) -->
+      <div id="active-session-card" class="hidden bg-white border-2 border-maroon/30 p-8 rounded-[4px] shadow-md space-y-6">
+        <div class="flex items-center justify-between border-b border-maroon/15 pb-4">
+          <div>
+            <span class="micro-eyebrow text-emerald-700"><i class="fa-solid fa-circle-check"></i> Authenticated Session Active</span>
+            <h2 id="session-fullname" class="text-2xl font-serif text-charcoal mt-1">Welcome</h2>
+          </div>
+          <span id="session-role-badge" class="bg-maroon text-white text-[10px] uppercase tracking-wider font-semibold px-3 py-1 rounded">Customer</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-stone p-4 rounded-[3px] border border-maroon/15">
+          <div><span class="text-slateText block">Username</span><strong id="session-username" class="text-maroon font-mono text-sm"></strong></div>
+          <div><span class="text-slateText block">Email</span><strong id="session-email" class="text-charcoal"></strong></div>
+          <div><span class="text-slateText block">Phone</span><strong id="session-phone" class="text-charcoal"></strong></div>
+          <div><span class="text-slateText block">Logged In At</span><strong id="session-time" class="text-charcoal"></strong></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="booking.html" class="flex-1 btn-boutique-solid text-xs py-2.5 text-center">
+            Proceed to Booking &rarr;
+          </a>
+          <a href="database.html" class="flex-1 btn-boutique-outline text-xs py-2.5 text-center">
+            Inspect Database Rows
+          </a>
+        </div>
+
+        <button onclick="handleLogout()" class="w-full text-xs text-rose-700 hover:underline font-semibold pt-2">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign Out of Session
+        </button>
+      </div>
+
+      <!-- Login / Register Tabs Card -->
+      <div id="auth-forms-card" class="bg-white border border-maroon/20 rounded-[4px] shadow-sm overflow-hidden">
+        
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 border-b border-maroon/15 bg-stone">
+          <button id="tab-btn-login" onclick="switchAuthTab('login')" class="py-4 text-xs uppercase tracking-widest font-bold text-maroon bg-white border-b-2 border-maroon">
+            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login
+          </button>
+          <button id="tab-btn-register" onclick="switchAuthTab('register')" class="py-4 text-xs uppercase tracking-widest font-semibold text-slateText hover:text-maroon">
+            <i class="fa-solid fa-user-plus mr-1.5"></i> Create Account
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          
+          <!-- Feedback Banner -->
+          <div id="auth-feedback" class="hidden mb-6 p-3.5 rounded-[3px] text-xs font-medium"></div>
+
+          <!-- LOGIN FORM -->
+          <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-5">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">Username</label>
+              <input type="text" id="login-username" required placeholder="e.g. admin or customer" class="input-architectural">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">Password</label>
+              <input type="password" id="login-password" required placeholder="Enter your password" class="input-architectural">
+            </div>
+
+            <button type="submit" class="btn-boutique-solid w-full py-3 text-xs">
+              <span>Sign In to Portal</span>
+              <i class="fa-solid fa-arrow-right-long ml-1"></i>
+            </button>
+
+            <!-- Quick Demo Credentials for Viva -->
+            <div class="pt-4 border-t border-maroon/15">
+              <p class="text-[11px] text-slateText uppercase tracking-wider font-semibold mb-2">Quick Viva Demo Accounts (Saved in DB):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="fillDemoLogin('admin', 'admin123')" class="text-left p-2.5 rounded border border-maroon/15 bg-stone hover:border-maroon text-[11px] transition-colors">
+                  <strong class="text-maroon block">Admin (Proprietor)</strong>
+                  <span class="font-mono text-slateText">admin / admin123</span>
+                </button>
+                <button type="button" onclick="fillDemoLogin('customer', 'demo123')" class="text-left p-2.5 rounded border border-maroon/15 bg-stone hover:border-maroon text-[11px] transition-colors">
+                  <strong class="text-maroon block">Customer Demo</strong>
+                  <span class="font-mono text-slateText">customer / demo123</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Full Name <span class="text-maroon">*</span></label>
+                <input type="text" id="reg-fullname" required placeholder="e.g. Priya Sharma" class="input-architectural">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Username <span class="text-maroon">*</span></label>
+                <input type="text" id="reg-username" required minlength="3" placeholder="e.g. priya_s" class="input-architectural">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Email Address <span class="text-maroon">*</span></label>
+                <input type="email" id="reg-email" required placeholder="e.g. priya@gmail.com" class="input-architectural">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Mobile (10 Digits) <span class="text-maroon">*</span></label>
+                <input type="tel" id="reg-phone" required pattern="[0-9]{10}" placeholder="e.g. 9876543210" class="input-architectural">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Password <span class="text-maroon">*</span></label>
+                <input type="password" id="reg-password" required minlength="4" placeholder="Min 4 characters" class="input-architectural">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1">Account Role</label>
+                <select id="reg-role" class="input-architectural">
+                  <option value="Customer">Customer</option>
+                  <option value="Admin">Venue Staff / Admin</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-boutique-solid w-full py-3 text-xs mt-2">
+              <span>Create Account &amp; Save to Database</span>
+              <i class="fa-solid fa-database ml-1"></i>
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Architectural Minimalist Footer -->
+  <footer class="section-charcoal py-14 text-xs text-text-light-muted border-t border-maroon-deep">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-xl tracking-[0.14em] text-white block">AADYA AC PARTY HALL</span>
+        <p class="text-[11px] mt-1 text-text-light-muted/80">Sanjay Nagar, Bangalore &bull; 150 Guests Seating &bull; Coursework Project by Tejash (CS &amp; IT)</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-[11px] tracking-wider uppercase">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="space.html" class="hover:text-white transition-colors">The Space</a>
+        <a href="celebrations.html" class="hover:text-white transition-colors">Celebrations</a>
+        <a href="gallery.html" class="hover:text-white transition-colors">Gallery</a>
+        <a href="packages.html" class="hover:text-white transition-colors">Packages</a>
+        <a href="calculator.html" class="hover:text-white transition-colors">Estimator</a>
+        <a href="database.html" class="hover:text-white transition-colors">Database &amp; API</a>
+        <button onclick="openAdminModal()" class="hover:text-brass transition-colors underline cursor-pointer">Admin Portal</button>
+        <button onclick="openTestCasesModal()" class="hover:text-brass transition-colors underline cursor-pointer">Test Cases</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("login-form");
+      const regForm = document.getElementById("register-form");
+      const btnLogin = document.getElementById("tab-btn-login");
+      const btnReg = document.getElementById("tab-btn-register");
+      document.getElementById("auth-feedback").classList.add("hidden");
+
+      if (tab === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        btnLogin.className = "py-4 text-xs uppercase tracking-widest font-bold text-maroon bg-white border-b-2 border-maroon";
+        btnReg.className = "py-4 text-xs uppercase tracking-widest font-semibold text-slateText hover:text-maroon";
+      } else {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        btnReg.className = "py-4 text-xs uppercase tracking-widest font-bold text-maroon bg-white border-b-2 border-maroon";
+        btnLogin.className = "py-4 text-xs uppercase tracking-widest font-semibold text-slateText hover:text-maroon";
+      }
+    }
+
+    function showAuthFeedback(msg, isError) {
+      const el = document.getElementById("auth-feedback");
+      el.classList.remove("hidden");
+      el.className = isError
+        ? "mb-6 p-3.5 rounded-[3px] text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200"
+        : "mb-6 p-3.5 rounded-[3px] text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+      el.innerHTML = msg;
+    }
+
+    function fillDemoLogin(u, p) {
+      document.getElementById("login-username").value = u;
+      document.getElementById("login-password").value = p;
+    }
+
+    function refreshSessionView() {
+      const session = AadyaDB.getSession();
+      const activeCard = document.getElementById("active-session-card");
+      const formsCard = document.getElementById("auth-forms-card");
+
+      if (session) {
+        activeCard.classList.remove("hidden");
+        formsCard.classList.add("hidden");
+        document.getElementById("session-fullname").textContent = session.full_name;
+        document.getElementById("session-role-badge").textContent = session.role;
+        document.getElementById("session-username").textContent = "@" + session.username;
+        document.getElementById("session-email").textContent = session.email || "—";
+        document.getElementById("session-phone").textContent = session.phone || "—";
+        document.getElementById("session-time").textContent = session.loggedInAt;
+      } else {
+        activeCard.classList.add("hidden");
+        formsCard.classList.remove("hidden");
+      }
+      AadyaDB.renderAuthNavState();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById("login-username").value;
+      const password = document.getElementById("login-password").value;
+      const res = AadyaDB.loginUser(username, password);
+      if (!res.success) {
+        showAuthFeedback(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ${res.error}`, true);
+        return;
+      }
+      refreshSessionView();
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const res = AadyaDB.registerUser({
+        fullName: document.getElementById("reg-fullname").value,
+        username: document.getElementById("reg-username").value,
+        email: document.getElementById("reg-email").value,
+        phone: document.getElementById("reg-phone").value,
+        password: document.getElementById("reg-password").value,
+        role: document.getElementById("reg-role").value
+      });
+      if (!res.success) {
+        showAuthFeedback(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ${res.error}`, true);
+        return;
+      }
+      refreshSessionView();
+    }
+
+    function handleLogout() {
+      AadyaDB.logoutUser();
+      refreshSessionView();
+    }
+
+    document.addEventListener("DOMContentLoaded", refreshSessionView);
+  </script>
+</body>
+</html>

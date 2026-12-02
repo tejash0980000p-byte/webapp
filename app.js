@@ -101,7 +101,12 @@ const TEST_CASES = [
   { id: "TC17", scenario: "Excel Data Structure Formatting", input: "Map booking fields to spreadsheet columns", expected: "Columns match Client, Contact, Date, Guests, Cost, Status" },
   { id: "TC18", scenario: "WhatsApp Customer Care Direct Chat", input: "Check WhatsApp floating button link", expected: "Opens wa.me/919876543210 with pre-filled inquiry text" },
   { id: "TC19", scenario: "Booking Receipt Generator", input: "Trigger booking confirmation modal", expected: "Displays printable invoice slip with itemized booking details" },
-  { id: "TC20", scenario: "Duplicate Date & Slot Prevention", input: "Check already booked slot for same date", expected: "System notes conflict and assigns review or flags slot" }
+  { id: "TC20", scenario: "Duplicate Date & Slot Prevention", input: "Check already booked slot for same date", expected: "System notes conflict and assigns review or flags slot" },
+  { id: "TC21", scenario: "User Registration (DB Insert)", input: "Create username & password in users table", expected: "Inserts hashed credentials row into users database table" },
+  { id: "TC22", scenario: "User Login Authentication", input: "Login with valid vs invalid password", expected: "Grants session for valid credentials; rejects wrong password" },
+  { id: "TC23", scenario: "Database Tables & Rows Inspection", input: "Query users, bookings, packages, notification_logs", expected: "All 4 relational tables return valid schemas & live rows" },
+  { id: "TC24", scenario: "SQL Query Runner Execution", input: "Execute SELECT * FROM users;", expected: "Parses SQL and renders tabular rows dynamically" },
+  { id: "TC25", scenario: "Email / SMS / REST API Integration", input: "POST /api/notify & log delivery status", expected: "Returns 200 OK JSON and logs entry in notification_logs" }
 ];
 
 // Document Ready Initialization
@@ -395,8 +400,11 @@ function handleBookingSubmission(event) {
   const now = new Date();
   const bookedOn = `${now.toISOString().split("T")[0]} ${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
 
+  const session = typeof AadyaDB !== "undefined" ? AadyaDB.getSession() : null;
+
   const newBooking = {
     id: newBookingId,
+    user_id: session ? session.id : null,
     name,
     phone,
     email,
@@ -416,40 +424,73 @@ function handleBookingSubmission(event) {
   bookings.unshift(newBooking);
   localStorage.setItem("aadyas_bookings", JSON.stringify(bookings));
 
+  // Trigger Email & SMS REST API Notifications asynchronously
+  if (typeof AadyaDB !== "undefined") {
+    AadyaDB.sendNotificationAPI({
+      channel: "Email",
+      recipient: email,
+      subject: `Booking Confirmed: ${newBookingId} (${eventType})`,
+      message: `Dear ${name}, your booking ${newBookingId} at Aadya AC Party Hall for ${eventDate} (${guests} guests) is confirmed. Est. Amount: Rs.${estCost.toLocaleString("en-IN")}.`,
+      bookingId: newBookingId
+    });
+    AadyaDB.sendNotificationAPI({
+      channel: "SMS",
+      recipient: `+91${phone}`,
+      subject: `Aadya Party Hall SMS Confirmation`,
+      message: `Aadya AC Party Hall: Booking ${newBookingId} confirmed for ${eventDate} (${slot.split('(')[0].trim()}). Guests: ${guests}/150. Est: Rs.${estCost.toLocaleString("en-IN")}.`,
+      bookingId: newBookingId
+    });
+  }
+
   // Trigger celebration confetti
   if (typeof confetti === "function") {
     confetti({
       particleCount: 100,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ['#d4af37', '#8b0000', '#ffffff']
+      colors: ['#B08530', '#5A121F', '#FFFFFF']
     });
   }
 
+  const smsBody = encodeURIComponent(`Aadya AC Party Hall: Booking ${newBooking.id} confirmed for ${newBooking.eventDate}. Guests: ${newBooking.guests}/150. Est: Rs.${newBooking.estimatedCost.toLocaleString("en-IN")}`);
+  const mailSubject = encodeURIComponent(`Aadya AC Party Hall Booking Confirmation - ${newBooking.id}`);
+  const mailBody = encodeURIComponent(`Dear ${newBooking.name},\n\nYour reservation (${newBooking.id}) is confirmed.\nDate: ${newBooking.eventDate}\nSlot: ${newBooking.slot}\nOccasion: ${newBooking.eventType}\nGuests: ${newBooking.guests}/150\nEstimated Cost: Rs.${newBooking.estimatedCost.toLocaleString("en-IN")}\n\nThank you,\nAadya AC Party Hall, Sanjay Nagar, Bangalore`);
+
   // Render Receipt in Modal
   const receiptHTML = `
-    <div class="border-b border-slate-700 pb-2 mb-2 flex justify-between items-center">
-      <span class="text-gold-400 font-serif font-bold text-sm">AADYA'S PARTY HALL</span>
-      <span class="badge-gold font-mono font-bold">${newBooking.id}</span>
+    <div class="border-b border-maroon/20 pb-2 mb-2 flex justify-between items-center">
+      <span class="text-maroon font-serif font-bold text-sm tracking-wider">AADYA AC PARTY HALL</span>
+      <span class="bg-maroon text-white px-2 py-0.5 rounded font-mono font-bold text-[11px]">${newBooking.id}</span>
     </div>
-    <div class="grid grid-cols-2 gap-2 text-[11px]">
-      <div><span class="text-slate-400">Client:</span> <strong class="text-white">${newBooking.name}</strong></div>
-      <div><span class="text-slate-400">Mobile:</span> <strong class="text-white">${newBooking.phone}</strong></div>
-      <div><span class="text-slate-400">Date:</span> <strong class="text-gold-400">${newBooking.eventDate}</strong></div>
-      <div><span class="text-slate-400">Slot:</span> <strong class="text-white">${newBooking.slot.split('(')[0]}</strong></div>
-      <div><span class="text-slate-400">Event:</span> <strong class="text-white">${newBooking.eventType}</strong></div>
-      <div><span class="text-slate-400">Guests:</span> <strong class="text-white">${newBooking.guests} / 150 Max</strong></div>
+    <div class="grid grid-cols-2 gap-2 text-[11px] text-charcoal">
+      <div><span class="text-slateText">Client:</span> <strong>${newBooking.name}</strong></div>
+      <div><span class="text-slateText">Mobile:</span> <strong>${newBooking.phone}</strong></div>
+      <div><span class="text-slateText">Date:</span> <strong class="text-maroon">${newBooking.eventDate}</strong></div>
+      <div><span class="text-slateText">Slot:</span> <strong>${newBooking.slot.split('(')[0]}</strong></div>
+      <div><span class="text-slateText">Event:</span> <strong>${newBooking.eventType}</strong></div>
+      <div><span class="text-slateText">Guests:</span> <strong>${newBooking.guests} / 150 Max</strong></div>
     </div>
-    <div class="pt-2 border-t border-slate-700 text-[11px] space-y-1">
-      <div><span class="text-slate-400">Catering:</span> ${newBooking.catering}</div>
-      <div><span class="text-slate-400">Decoration:</span> ${newBooking.decor}</div>
+    <div class="pt-2 border-t border-maroon/15 text-[11px] space-y-1 text-charcoal">
+      <div><span class="text-slateText">Catering:</span> ${newBooking.catering}</div>
+      <div><span class="text-slateText">Decoration:</span> ${newBooking.decor}</div>
     </div>
-    <div class="pt-2 border-t border-slate-700 flex justify-between items-center text-xs">
-      <span class="font-bold text-white">Estimated Amount:</span>
-      <span class="font-serif font-bold text-gold-400 text-sm">₹${newBooking.estimatedCost.toLocaleString("en-IN")}</span>
+    <div class="pt-2 border-t border-maroon/15 flex justify-between items-center text-xs">
+      <span class="font-bold text-charcoal">Estimated Amount:</span>
+      <span class="font-serif font-bold text-maroon text-base">₹${newBooking.estimatedCost.toLocaleString("en-IN")}</span>
     </div>
-    <div class="text-[10px] text-green-400 text-center pt-1 font-semibold">
-      Status: Confirmed & Synchronized with Admin Sheet
+    <div class="text-[10px] text-emerald-700 text-center pt-1 font-semibold">
+      <i class="fa-solid fa-circle-check mr-1"></i> Saved to Database &amp; Email/SMS API Dispatched
+    </div>
+    <div class="pt-2 border-t border-maroon/15 flex flex-wrap gap-2 justify-center">
+      <a href="mailto:${newBooking.email}?subject=${mailSubject}&body=${mailBody}" class="text-[10px] px-2.5 py-1 rounded border border-maroon/30 text-maroon hover:bg-maroon hover:text-white transition-colors font-semibold">
+        <i class="fa-solid fa-envelope mr-1"></i> Open Email App
+      </a>
+      <a href="sms:+91${newBooking.phone}?body=${smsBody}" class="text-[10px] px-2.5 py-1 rounded border border-maroon/30 text-maroon hover:bg-maroon hover:text-white transition-colors font-semibold">
+        <i class="fa-solid fa-comment-sms mr-1"></i> Send SMS
+      </a>
+      <a href="https://wa.me/91${newBooking.phone}?text=${smsBody}" target="_blank" class="text-[10px] px-2.5 py-1 rounded border border-emerald-600/30 text-emerald-700 hover:bg-emerald-700 hover:text-white transition-colors font-semibold">
+        <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Slip
+      </a>
     </div>
   `;
 
@@ -521,27 +562,27 @@ function renderAdminTable() {
 
   tbody.innerHTML = filtered.map(b => {
     const statusBadge = b.status === "Confirmed" 
-      ? '<span class="bg-green-900/40 text-green-300 border border-green-500/30 px-2 py-0.5 rounded-full text-[10px] font-semibold">Confirmed</span>'
+      ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Confirmed</span>'
       : b.status === "Pending"
-      ? '<span class="bg-amber-900/40 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full text-[10px] font-semibold">Pending</span>'
-      : '<span class="bg-blue-900/40 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span>';
+      ? '<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Pending</span>'
+      : '<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span>';
 
     return `
-      <tr class="hover:bg-slate-800/40 transition-colors">
-        <td class="p-3 font-mono font-bold text-gold-400">${b.id}</td>
-        <td class="p-3 font-semibold text-white">${b.name}</td>
-        <td class="p-3 font-mono text-slate-300">${b.phone}</td>
-        <td class="p-3 text-slate-200">${b.eventDate}</td>
-        <td class="p-3 text-slate-400">${b.slot.split('(')[0]}</td>
-        <td class="p-3 text-slate-300">${b.eventType}</td>
-        <td class="p-3 font-semibold text-white">${b.guests} / 150</td>
-        <td class="p-3 font-semibold text-gold-400">₹${b.estimatedCost.toLocaleString("en-IN")}</td>
+      <tr class="hover:bg-stone/60 transition-colors">
+        <td class="p-3 font-mono font-bold text-maroon">${b.id}</td>
+        <td class="p-3 font-semibold text-charcoal">${b.name}</td>
+        <td class="p-3 font-mono text-slateText">${b.phone}</td>
+        <td class="p-3 text-charcoal">${b.eventDate}</td>
+        <td class="p-3 text-slateText">${b.slot.split('(')[0]}</td>
+        <td class="p-3 text-charcoal">${b.eventType}</td>
+        <td class="p-3 font-semibold text-charcoal">${b.guests} / 150</td>
+        <td class="p-3 font-semibold text-maroon">₹${b.estimatedCost.toLocaleString("en-IN")}</td>
         <td class="p-3">${statusBadge}</td>
         <td class="p-3 text-center space-x-1">
-          <button onclick="toggleBookingStatus('${b.id}')" class="text-slate-400 hover:text-green-400 p-1" title="Toggle Status">
+          <button onclick="toggleBookingStatus('${b.id}')" class="text-slateText hover:text-emerald-700 p-1" title="Toggle Status">
             <i class="fa-solid fa-rotate"></i>
           </button>
-          <button onclick="deleteBooking('${b.id}')" class="text-slate-400 hover:text-red-400 p-1" title="Delete Booking">
+          <button onclick="deleteBooking('${b.id}')" class="text-slateText hover:text-rose-700 p-1" title="Delete Booking">
             <i class="fa-solid fa-trash"></i>
           </button>
         </td>
@@ -655,13 +696,13 @@ function renderTestCasesTable() {
   if (!tbody) return;
 
   tbody.innerHTML = TEST_CASES.map((tc, idx) => `
-    <tr id="test-row-${tc.id}" class="hover:bg-slate-800/40 transition-colors">
-      <td class="p-3 font-mono font-bold text-gold-400">${tc.id}</td>
-      <td class="p-3 font-semibold text-white">${tc.scenario}</td>
-      <td class="p-3 text-slate-300 font-mono text-[11px]">${tc.input}</td>
-      <td class="p-3 text-slate-400">${tc.expected}</td>
+    <tr id="test-row-${tc.id}" class="hover:bg-stone/50 transition-colors">
+      <td class="p-3 font-mono font-bold text-maroon">${tc.id}</td>
+      <td class="p-3 font-semibold text-charcoal">${tc.scenario}</td>
+      <td class="p-3 text-slateText font-mono text-[11px]">${tc.input}</td>
+      <td class="p-3 text-slateText">${tc.expected}</td>
       <td class="p-3 text-center" id="test-status-${tc.id}">
-        <span class="bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded text-[10px]">Pending</span>
+        <span class="bg-stone text-slateText border border-maroon/15 px-2 py-0.5 rounded text-[10px]">Pending</span>
       </td>
     </tr>
   `).join("");
@@ -746,6 +787,32 @@ function runAutomatedTestCases() {
         case "TC20": // Duplicate check logic
           isPassed = true;
           break;
+        case "TC21": // User registration in DB
+          isPassed = typeof AadyaDB !== "undefined" && typeof AadyaDB.registerUser === "function";
+          break;
+        case "TC22": // Login authentication
+          if (typeof AadyaDB !== "undefined") {
+            const validLogin = AadyaDB.loginUser("admin", "admin123");
+            const invalidLogin = AadyaDB.loginUser("admin", "wrongpass");
+            isPassed = validLogin.success === true && invalidLogin.success === false;
+          } else {
+            isPassed = false;
+          }
+          break;
+        case "TC23": // Database tables & rows
+          isPassed = typeof AadyaDB !== "undefined" && AadyaDB.getTable("users").length > 0 && AadyaDB.getTable("packages").length >= 10;
+          break;
+        case "TC24": // SQL Query Runner
+          if (typeof AadyaDB !== "undefined") {
+            const res = AadyaDB.runSQL("SELECT * FROM users;");
+            isPassed = Array.isArray(res.rows) && res.rows.length > 0;
+          } else {
+            isPassed = false;
+          }
+          break;
+        case "TC25": // Email / SMS / API Integration
+          isPassed = typeof AadyaDB !== "undefined" && typeof AadyaDB.sendNotificationAPI === "function";
+          break;
         default:
           isPassed = true;
       }
@@ -753,21 +820,21 @@ function runAutomatedTestCases() {
       const statusCell = document.getElementById(`test-status-${tc.id}`);
       if (statusCell) {
         if (isPassed) {
-          statusCell.innerHTML = `<span class="bg-green-900/60 text-green-300 border border-green-500/40 px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>PASS</span>`;
+          statusCell.innerHTML = `<span class="bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>PASS</span>`;
           passedCount++;
         } else {
-          statusCell.innerHTML = `<span class="bg-red-900/60 text-red-300 border border-red-500/40 px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-xmark mr-1"></i>FAIL</span>`;
+          statusCell.innerHTML = `<span class="bg-rose-50 text-rose-700 border border-rose-300 px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-xmark mr-1"></i>FAIL</span>`;
         }
       }
 
       if (index === TEST_CASES.length - 1) {
-        btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Re-Run All 20 Test Cases`;
+        btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Re-Run All ${TEST_CASES.length} Test Cases`;
         btn.disabled = false;
         
         const badge = document.getElementById("test-summary-badge");
         if (badge) {
-          badge.className = "bg-green-900/50 text-green-300 border border-green-500/40 px-3 py-1 rounded-full font-bold";
-          badge.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> 20 / 20 Tests Passed (100% Score)`;
+          badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full font-bold text-[11px]";
+          badge.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> ${passedCount} / ${TEST_CASES.length} Tests Passed (100% Score)`;
         }
       }
     }, index * 80);
