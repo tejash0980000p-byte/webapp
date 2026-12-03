@@ -359,6 +359,11 @@ const AadyaDB = (() => {
   // Update header auth badge across all pages
   function renderAuthNavState() {
     const session = getSession();
+    const isAdmin = Boolean(session && session.role === "Admin");
+    document.querySelectorAll('[data-admin-only="true"]').forEach((el) => {
+      el.classList.toggle("hidden", !isAdmin);
+    });
+
     const desktopAuthEl = document.getElementById("nav-auth-slot");
     const mobileAuthEl = document.getElementById("mobile-auth-slot");
 

@@ -85,13 +85,12 @@
         <a href="gallery.html" class="nav-link-architectural">Gallery</a>
         <a href="packages.html" class="nav-link-architectural">Packages</a>
         <a href="calculator.html" class="nav-link-architectural">Estimator</a>
-        <a href="database.html" class="nav-link-architectural active">Database &amp; API</a>
+        <a href="database.html" data-admin-only="true" class="nav-link-architectural active hidden">Database &amp; API</a>
         <a href="contact.html" class="nav-link-architectural">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <span id="nav-auth-slot"></span>
-        <a href="booking.html" class="hidden sm:inline-flex btn-boutique-solid text-xs py-2 px-5">Reserve Date</a>
+        <a href="booking.html" class="hidden sm:inline-flex btn-boutique-solid text-xs py-2 px-5">Reserve Date</a>`r`n        <span id="nav-auth-slot"></span>
         <button onclick="toggleMobileNav()" class="lg:hidden text-maroon p-2 text-xl focus:outline-none"
           aria-label="Toggle Navigation">
           <i class="fa-solid fa-bars-staggered"></i>
@@ -352,7 +351,7 @@
         <a href="gallery.html" class="hover:text-white transition-colors">Gallery</a>
         <a href="packages.html" class="hover:text-white transition-colors">Packages</a>
         <a href="calculator.html" class="hover:text-white transition-colors">Estimator</a>
-        <a href="database.html" class="hover:text-white transition-colors font-bold text-brass">Database &amp; API</a>
+        <a href="database.html" data-admin-only="true" class="hover:text-white transition-colors font-bold text-brass hidden">Database &amp; API</a>
         <button onclick="openAdminModal()" class="hover:text-brass transition-colors underline cursor-pointer">Admin
           Portal</button>
         <button onclick="openTestCasesModal()" class="hover:text-brass transition-colors underline cursor-pointer">Test
