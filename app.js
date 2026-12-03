@@ -485,17 +485,18 @@ function handleBookingSubmission(event) {
       <a href="mailto:${newBooking.email}?subject=${mailSubject}&body=${mailBody}" class="text-[10px] px-2.5 py-1 rounded border border-maroon/30 text-maroon hover:bg-maroon hover:text-white transition-colors font-semibold">
         <i class="fa-solid fa-envelope mr-1"></i> Open Email App
       </a>
-      <a href="sms:+91${newBooking.phone}?body=${smsBody}" class="text-[10px] px-2.5 py-1 rounded border border-maroon/30 text-maroon hover:bg-maroon hover:text-white transition-colors font-semibold">
-        <i class="fa-solid fa-comment-sms mr-1"></i> Send SMS
+      <a href="sms:+916363110941?body=${smsBody}" class="text-[10px] px-2.5 py-1 rounded border border-maroon/30 text-maroon hover:bg-maroon hover:text-white transition-colors font-semibold">
+        <i class="fa-solid fa-comment-sms mr-1"></i> Send SMS to Owner
       </a>
-      <a href="https://wa.me/91${newBooking.phone}?text=${smsBody}" target="_blank" class="text-[10px] px-2.5 py-1 rounded border border-emerald-600/30 text-emerald-700 hover:bg-emerald-700 hover:text-white transition-colors font-semibold">
-        <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Slip
+      <a href="https://wa.me/916363110941?text=${smsBody}" target="_blank" class="text-[10px] px-2.5 py-1 rounded border border-emerald-600/30 text-emerald-700 hover:bg-emerald-700 hover:text-white transition-colors font-semibold">
+        <i class="fa-brands fa-whatsapp mr-1"></i> Send Booking to Owner
       </a>
     </div>
   `;
 
   document.getElementById("receipt-content").innerHTML = receiptHTML;
   document.getElementById("booking-modal").classList.remove("hidden");
+  window.open(`https://wa.me/916363110941?text=${smsBody}`, "_blank");
 
   // Reset form
   document.getElementById("booking-form").reset();
