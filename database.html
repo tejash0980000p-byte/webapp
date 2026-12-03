@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Database Tables &amp; Email/SMS API | Aadya AC Party Hall</title>
-  <meta name="description" content="Inspect relational database tables, live rows, SQL queries, and Email/SMS/REST API integrations for Aadya AC Party Hall.">
-  
+  <meta name="description"
+    content="Inspect relational database tables, live rows, SQL queries, and Email/SMS/REST API integrations for Aadya AC Party Hall.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -42,6 +46,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="bg-alabaster text-charcoal font-sans selection:bg-maroon selection:text-white">
 
   <!-- Regal Micro Top Bar -->
@@ -53,8 +58,10 @@
         <span><i class="fa-solid fa-paper-plane text-brass mr-1.5"></i> Email / SMS / REST API Connected</span>
       </div>
       <div class="flex items-center gap-4 text-xs">
-        <a href="tel:+916363110941" class="hover:text-brass transition-colors text-stone-subtle/90"><i class="fa-solid fa-phone mr-1 text-[10px]"></i> +91 63631 10941</a>
-        <a href="https://wa.me/916363110941?text=Hello%20Aadya's%20Party%20Hall,%20I%20would%20like%20to%20inquire%20about%20booking" target="_blank" class="text-emerald-300 hover:text-emerald-200 font-medium flex items-center gap-1.5">
+        <a href="tel:+916363110941" class="hover:text-brass transition-colors text-stone-subtle/90"><i
+            class="fa-solid fa-phone mr-1 text-[10px]"></i> +91 63631 10941</a>
+        <a href="https://wa.me/916363110941?text=Hello%20Aadya's%20Party%20Hall,%20I%20would%20like%20to%20inquire%20about%20booking"
+          target="_blank" class="text-emerald-300 hover:text-emerald-200 font-medium flex items-center gap-1.5">
           <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Inquiries
         </a>
       </div>
@@ -65,8 +72,10 @@
   <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-maroon/15 h-20 flex items-center">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 w-full flex items-center justify-between">
       <a href="index.html" class="group flex flex-col">
-        <span class="font-serif text-2xl tracking-[0.14em] text-maroon font-medium leading-none group-hover:text-brass transition-colors">AADYA</span>
-        <span class="text-[9.5px] uppercase tracking-[0.25em] text-slateText font-semibold mt-1">Sanjay Nagar &bull; Bangalore</span>
+        <span
+          class="font-serif text-2xl tracking-[0.14em] text-maroon font-medium leading-none group-hover:text-brass transition-colors">AADYA</span>
+        <span class="text-[9.5px] uppercase tracking-[0.25em] text-slateText font-semibold mt-1">Sanjay Nagar &bull;
+          Bangalore</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-6">
@@ -83,21 +92,29 @@
       <div class="flex items-center gap-3">
         <span id="nav-auth-slot"></span>
         <a href="booking.html" class="hidden sm:inline-flex btn-boutique-solid text-xs py-2 px-5">Reserve Date</a>
-        <button onclick="toggleMobileNav()" class="lg:hidden text-maroon p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+        <button onclick="toggleMobileNav()" class="lg:hidden text-maroon p-2 text-xl focus:outline-none"
+          aria-label="Toggle Navigation">
           <i class="fa-solid fa-bars-staggered"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden lg:hidden absolute top-20 left-0 w-full bg-alabaster border-b border-maroon/20 px-8 py-6 space-y-4 text-xs uppercase tracking-widest shadow-lg">
+    <div id="mobile-nav"
+      class="hidden lg:hidden absolute top-20 left-0 w-full bg-alabaster border-b border-maroon/20 px-8 py-6 space-y-4 text-xs uppercase tracking-widest shadow-lg">
       <a href="index.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Home</a>
       <a href="space.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">The Space</a>
-      <a href="celebrations.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Celebrations</a>
-      <a href="gallery.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Visual Gallery</a>
-      <a href="packages.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Curated Packages</a>
-      <a href="calculator.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Estimator</a>
-      <a href="database.html" onclick="toggleMobileNav()" class="block text-maroon font-bold py-1">Database &amp; API</a>
-      <a href="contact.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Contact &amp; Location</a>
+      <a href="celebrations.html" onclick="toggleMobileNav()"
+        class="block text-charcoal hover:text-maroon py-1">Celebrations</a>
+      <a href="gallery.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Visual
+        Gallery</a>
+      <a href="packages.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Curated
+        Packages</a>
+      <a href="calculator.html" onclick="toggleMobileNav()"
+        class="block text-charcoal hover:text-maroon py-1">Estimator</a>
+      <a href="database.html" onclick="toggleMobileNav()" class="block text-maroon font-bold py-1">Database &amp;
+        API</a>
+      <a href="contact.html" onclick="toggleMobileNav()" class="block text-charcoal hover:text-maroon py-1">Contact
+        &amp; Location</a>
       <div id="mobile-auth-slot"></div>
       <a href="booking.html" onclick="toggleMobileNav()" class="block text-maroon font-bold py-1">Online Reservation</a>
     </div>
@@ -112,7 +129,7 @@
           Database Tables, Rows &amp; Email/SMS API
         </h1>
         <p class="text-slateText text-xs sm:text-sm mt-2 max-w-2xl">
-          Live inspection of relational database tables (<code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">users</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">bookings</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">packages</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">notification_logs</code>), interactive SQL execution, and Vercel Serverless Email/SMS REST API.
+          Live inspection of relational database tables, interactive SQL execution, and Vercel Serverless Email/SMS REST API.
         </p>
       </div>
       <a href="login.html" class="btn-boutique-outline text-xs py-2.5 px-5 self-start md:self-auto">
@@ -124,7 +141,7 @@
   <!-- Database Tables & Live Rows Viewer -->
   <section class="section-alabaster py-16 border-b border-maroon/15">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-      
+
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="micro-eyebrow">RELATIONAL DATABASE EXPLORER</span>
@@ -133,16 +150,20 @@
 
         <!-- Table Selector Tabs -->
         <div class="flex flex-wrap gap-2" id="db-table-tabs">
-          <button onclick="selectDbTable('users')" data-table="users" class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-maroon text-white border border-maroon shadow">
+          <button onclick="selectDbTable('users')" data-table="users"
+            class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-maroon text-white border border-maroon shadow">
             users (<span id="count-users">0</span>)
           </button>
-          <button onclick="selectDbTable('bookings')" data-table="bookings" class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
+          <button onclick="selectDbTable('bookings')" data-table="bookings"
+            class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
             bookings (<span id="count-bookings">0</span>)
           </button>
-          <button onclick="selectDbTable('packages')" data-table="packages" class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
+          <button onclick="selectDbTable('packages')" data-table="packages"
+            class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
             packages (<span id="count-packages">0</span>)
           </button>
-          <button onclick="selectDbTable('notification_logs')" data-table="notification_logs" class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
+          <button onclick="selectDbTable('notification_logs')" data-table="notification_logs"
+            class="db-tab-btn px-4 py-2 text-xs font-semibold rounded bg-white text-charcoal border border-maroon/20 hover:border-maroon">
             notification_logs (<span id="count-logs">0</span>)
           </button>
         </div>
@@ -150,22 +171,28 @@
 
       <!-- SQL CREATE TABLE Schema Box (hidden for clean presentation) -->
       <div class="hidden bg-maroon-darkest text-stone-subtle p-5 rounded-[4px] border border-maroon/40 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-brass font-semibold mb-2">
+        <div
+          class="flex items-center justify-between text-[11px] uppercase tracking-wider text-brass font-semibold mb-2">
           <span><i class="fa-solid fa-code mr-1.5"></i> SQL Table Creation Statement (DDL)</span>
           <span id="active-schema-name" class="font-mono text-white">users</span>
         </div>
-        <pre id="sql-ddl-display" class="text-[11px] sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+        <pre id="sql-ddl-display"
+          class="text-[11px] sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed"></pre>
       </div>
 
       <!-- Live Rows Table -->
       <div class="bg-white border border-maroon/20 rounded-[4px] overflow-hidden shadow-sm">
         <div class="px-5 py-3 bg-stone border-b border-maroon/15 flex items-center justify-between text-xs">
-          <span class="font-semibold text-charcoal"><i class="fa-solid fa-table mr-1.5 text-maroon"></i> Live Rows in <span id="active-table-label" class="font-mono text-maroon">users</span></span>
-          <button onclick="refreshAllDbViews()" class="text-maroon hover:underline font-semibold"><i class="fa-solid fa-rotate mr-1"></i> Refresh</button>
+          <span class="font-semibold text-charcoal"><i class="fa-solid fa-table mr-1.5 text-maroon"></i> Live Rows in
+            <span id="active-table-label" class="font-mono text-maroon">users</span></span>
+          <button onclick="refreshAllDbViews()" class="text-maroon hover:underline font-semibold"><i
+              class="fa-solid fa-rotate mr-1"></i> Refresh</button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs whitespace-nowrap">
-            <thead id="db-rows-thead" class="bg-stone/70 text-charcoal border-b border-maroon/15 uppercase tracking-wider text-[10.5px]"></thead>
+            <thead id="db-rows-thead"
+              class="bg-stone/70 text-charcoal border-b border-maroon/15 uppercase tracking-wider text-[10.5px]">
+            </thead>
             <tbody id="db-rows-tbody" class="divide-y divide-maroon/10 text-charcoal"></tbody>
           </table>
         </div>
@@ -179,21 +206,31 @@
             <h3 class="font-serif text-xl text-charcoal font-normal">Run Live SQL Queries</h3>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button onclick="setSqlQuery('SHOW TABLES;')" class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SHOW TABLES;</button>
-            <button onclick="setSqlQuery('SELECT * FROM users;')" class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM users;</button>
-            <button onclick="setSqlQuery('SELECT * FROM bookings;')" class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM bookings;</button>
-            <button onclick="setSqlQuery('SELECT * FROM notification_logs;')" class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM notification_logs;</button>
+            <button onclick="setSqlQuery('SHOW TABLES;')"
+              class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SHOW
+              TABLES;</button>
+            <button onclick="setSqlQuery('SELECT * FROM users;')"
+              class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM
+              users;</button>
+            <button onclick="setSqlQuery('SELECT * FROM bookings;')"
+              class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM
+              bookings;</button>
+            <button onclick="setSqlQuery('SELECT * FROM notification_logs;')"
+              class="px-2.5 py-1 rounded bg-stone border border-maroon/15 hover:border-maroon font-mono">SELECT * FROM
+              notification_logs;</button>
           </div>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3">
-          <input type="text" id="sql-input" value="SELECT * FROM users;" class="input-architectural font-mono text-xs flex-1" placeholder="Enter SQL query...">
+          <input type="text" id="sql-input" value="SELECT * FROM users;"
+            class="input-architectural font-mono text-xs flex-1" placeholder="Enter SQL query...">
           <button onclick="executeSqlQuery()" class="btn-boutique-solid text-xs py-2.5 px-6 whitespace-nowrap">
             <i class="fa-solid fa-play mr-1.5 text-brass"></i> Execute SQL
           </button>
         </div>
 
-        <div id="sql-result-box" class="overflow-x-auto border border-maroon/15 rounded-[3px] bg-stone/40 p-3 text-xs"></div>
+        <div id="sql-result-box" class="overflow-x-auto border border-maroon/15 rounded-[3px] bg-stone/40 p-3 text-xs">
+        </div>
       </div>
 
     </div>
@@ -202,17 +239,21 @@
   <!-- Email / SMS / REST API Integration Console -->
   <section class="section-stone py-16">
     <div class="max-w-7xl mx-auto px-6 sm:px-8">
-      
+
       <div class="max-w-2xl mb-10">
         <span class="micro-eyebrow">EXTERNAL COMMUNICATION &amp; REST API</span>
-        <h2 class="text-3xl font-serif text-charcoal font-normal mt-1">Email, SMS &amp; Vercel Serverless API Integration</h2>
+        <h2 class="text-3xl font-serif text-charcoal font-normal mt-1">Email, SMS &amp; Vercel Serverless API
+          Integration</h2>
         <p class="text-slateText text-xs sm:text-sm mt-2">
-          Test live REST API calls (<code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">GET /api/health</code> and <code class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">POST /api/notify</code>) and dispatch Email, SMS, or WhatsApp notifications directly.
+          Test live REST API calls (<code
+            class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">GET /api/health</code> and <code
+            class="bg-white px-1.5 py-0.5 rounded border border-maroon/15 text-maroon">POST /api/notify</code>) and
+          dispatch Email, SMS, or WhatsApp notifications directly.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         <!-- Left: Send Email / SMS Notification Form -->
         <div class="lg:col-span-6 bg-white border border-maroon/20 rounded-[4px] p-6 sm:p-8 shadow-sm">
           <h3 class="font-serif text-xl text-charcoal font-normal border-b border-maroon/15 pb-3 mb-5">
@@ -229,16 +270,20 @@
               </select>
             </div>
             <div>
-              <label class="block font-semibold uppercase tracking-wider text-charcoal mb-1">Recipient (Email or 10-digit Mobile)</label>
-              <input type="text" id="api-recipient" required value="aadyaspartyhall@gmail.com" class="input-architectural">
+              <label class="block font-semibold uppercase tracking-wider text-charcoal mb-1">Recipient (Email or
+                10-digit Mobile)</label>
+              <input type="text" id="api-recipient" required value="aadyaspartyhall@gmail.com"
+                class="input-architectural">
             </div>
             <div>
               <label class="block font-semibold uppercase tracking-wider text-charcoal mb-1">Subject / Header</label>
-              <input type="text" id="api-subject" required value="Aadya AC Party Hall - Event Update" class="input-architectural">
+              <input type="text" id="api-subject" required value="Aadya AC Party Hall - Event Update"
+                class="input-architectural">
             </div>
             <div>
               <label class="block font-semibold uppercase tracking-wider text-charcoal mb-1">Message Payload</label>
-              <textarea id="api-message" rows="3" required class="input-architectural">Hello! Your inquiry at Aadya AC Party Hall, Sanjay Nagar has been logged in our system.</textarea>
+              <textarea id="api-message" rows="3" required
+                class="input-architectural">Hello! Your inquiry at Aadya AC Party Hall, Sanjay Nagar has been logged in our system.</textarea>
             </div>
             <button type="submit" class="btn-boutique-solid w-full py-3 text-xs">
               <i class="fa-solid fa-paper-plane mr-1.5 text-brass"></i> Dispatch via /api/notify &amp; Log to DB
@@ -247,7 +292,8 @@
         </div>
 
         <!-- Right: Live API Response Inspector & Health Check -->
-        <div class="lg:col-span-6 bg-maroon-darkest text-stone-subtle border border-maroon/40 rounded-[4px] p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
+        <div
+          class="lg:col-span-6 bg-maroon-darkest text-stone-subtle border border-maroon/40 rounded-[4px] p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
               <span class="font-serif text-xl text-white">Live REST API Inspector</span>
@@ -256,21 +302,31 @@
               </button>
             </div>
             <p class="text-xs text-text-light-muted mb-3">
-              JSON Response Payload returned by the Vercel Serverless endpoint and recorded in <code class="text-brass">notification_logs</code>:
+              JSON Response Payload returned by the Vercel Serverless endpoint and recorded in <code
+                class="text-brass">notification_logs</code>:
             </p>
-            <pre id="api-json-output" class="bg-black/40 border border-white/10 rounded p-4 text-[11px] font-mono text-emerald-300 overflow-x-auto min-h-[200px] leading-relaxed">{
-  "info": "Click 'Ping GET /api/health' or 'Dispatch via /api/notify' to inspect live JSON response."
+            <pre id="api-json-output"
+              class="bg-black/40 border border-white/10 rounded p-4 text-[11px] font-mono text-emerald-300 whitespace-pre-wrap break-words min-h-[200px] leading-relaxed">{
+  "status": "ready",
+  "service": "Aadya AC Party Hall Notification API",
+  "endpoints": [
+    "GET /api/health",
+    "POST /api/notify"
+  ]
 }</pre>
           </div>
 
           <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10 text-[11px]">
-            <a href="mailto:aadyaspartyhall@gmail.com?subject=Aadya%20Party%20Hall%20Inquiry" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <a href="mailto:aadyaspartyhall@gmail.com?subject=Aadya%20Party%20Hall%20Inquiry"
+              class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition-colors">
               <i class="fa-solid fa-envelope mr-1 text-brass"></i> Test Mailto
             </a>
-            <a href="sms:+916363110941?body=Hello%20Aadya%20AC%20Party%20Hall" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <a href="sms:+916363110941?body=Hello%20Aadya%20AC%20Party%20Hall"
+              class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition-colors">
               <i class="fa-solid fa-comment-sms mr-1 text-brass"></i> Test SMS App
             </a>
-            <a href="https://wa.me/916363110941?text=Hello%20Aadya's%20Party%20Hall" target="_blank" class="px-3 py-1.5 rounded bg-emerald-700/60 hover:bg-emerald-700 text-white transition-colors">
+            <a href="https://wa.me/916363110941?text=Hello%20Aadya's%20Party%20Hall" target="_blank"
+              class="px-3 py-1.5 rounded bg-emerald-700/60 hover:bg-emerald-700 text-white transition-colors">
               <i class="fa-brands fa-whatsapp mr-1"></i> Test WhatsApp API
             </a>
           </div>
@@ -282,10 +338,12 @@
 
   <!-- Footer -->
   <footer class="section-charcoal py-14 text-xs text-text-light-muted border-t border-maroon-deep">
-    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+    <div
+      class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
       <div>
         <span class="font-serif text-xl tracking-[0.14em] text-white block">AADYA AC PARTY HALL</span>
-        <p class="text-[11px] mt-1 text-text-light-muted/80">Sanjay Nagar, Bangalore &bull; 150 Guests Seating &bull; Coursework Project by Tejash (CS &amp; IT)</p>
+        <p class="text-[11px] mt-1 text-text-light-muted/80">Sanjay Nagar, Bangalore &bull; 150 Guests Seating &bull;
+          Coursework Project by Tejash (CS &amp; IT)</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-6 text-[11px] tracking-wider uppercase">
         <a href="index.html" class="hover:text-white transition-colors">Home</a>
@@ -295,77 +353,123 @@
         <a href="packages.html" class="hover:text-white transition-colors">Packages</a>
         <a href="calculator.html" class="hover:text-white transition-colors">Estimator</a>
         <a href="database.html" class="hover:text-white transition-colors font-bold text-brass">Database &amp; API</a>
-        <button onclick="openAdminModal()" class="hover:text-brass transition-colors underline cursor-pointer">Admin Portal</button>
-        <button onclick="openTestCasesModal()" class="hover:text-brass transition-colors underline cursor-pointer">Test Cases</button>
+        <button onclick="openAdminModal()" class="hover:text-brass transition-colors underline cursor-pointer">Admin
+          Portal</button>
+        <button onclick="openTestCasesModal()" class="hover:text-brass transition-colors underline cursor-pointer">Test
+          Cases</button>
       </div>
     </div>
   </footer>
 
   <!-- Modals (Admin + Test Cases) -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-overlay overflow-y-auto">
-    <div class="bg-alabaster border border-maroon/20 rounded-[4px] w-full max-w-5xl p-6 sm:p-8 my-8 max-h-[90vh] flex flex-col text-charcoal shadow-2xl">
+  <div id="admin-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-overlay overflow-y-auto">
+    <div
+      class="bg-alabaster border border-maroon/20 rounded-[4px] w-full max-w-5xl p-6 sm:p-8 my-8 max-h-[90vh] flex flex-col text-charcoal shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-maroon/15">
         <div>
           <h3 class="text-xl font-serif font-medium text-maroon">Aadya AC Party Hall &bull; Management Register</h3>
           <p class="text-xs text-slateText">Administrative Booking Console</p>
         </div>
         <div class="flex items-center gap-3">
-          <button onclick="exportBookingsToExcel()" class="btn-boutique-solid text-xs py-2 px-4 shadow"><i class="fa-solid fa-file-excel mr-1.5 text-brass"></i> Export to Excel (.xlsx)</button>
-          <button onclick="closeAdminModal()" class="text-slateText hover:text-maroon p-2 text-lg"><i class="fa-solid fa-xmark"></i></button>
+          <button onclick="exportBookingsToExcel()" class="btn-boutique-solid text-xs py-2 px-4 shadow"><i
+              class="fa-solid fa-file-excel mr-1.5 text-brass"></i> Export to Excel (.xlsx)</button>
+          <button onclick="closeAdminModal()" class="text-slateText hover:text-maroon p-2 text-lg"><i
+              class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
-        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span class="text-xs text-slateText block uppercase tracking-wider">Total Bookings</span><span id="metric-total-bookings" class="text-xl font-serif font-medium text-charcoal">0</span></div>
-        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span class="text-xs text-slateText block uppercase tracking-wider">Confirmed</span><span id="metric-confirmed-bookings" class="text-xl font-serif font-medium text-emerald-700">0</span></div>
-        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span class="text-xs text-slateText block uppercase tracking-wider">Total Guests</span><span id="metric-total-guests" class="text-xl font-serif font-medium text-charcoal">0</span></div>
-        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span class="text-xs text-slateText block uppercase tracking-wider">Est. Revenue</span><span id="metric-total-revenue" class="text-xl font-serif font-medium text-maroon">₹0</span></div>
+        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span
+            class="text-xs text-slateText block uppercase tracking-wider">Total Bookings</span><span
+            id="metric-total-bookings" class="text-xl font-serif font-medium text-charcoal">0</span></div>
+        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span
+            class="text-xs text-slateText block uppercase tracking-wider">Confirmed</span><span
+            id="metric-confirmed-bookings" class="text-xl font-serif font-medium text-emerald-700">0</span></div>
+        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span
+            class="text-xs text-slateText block uppercase tracking-wider">Total Guests</span><span
+            id="metric-total-guests" class="text-xl font-serif font-medium text-charcoal">0</span></div>
+        <div class="bg-stone p-3 border border-maroon/15 rounded-[3px] text-center"><span
+            class="text-xs text-slateText block uppercase tracking-wider">Est. Revenue</span><span
+            id="metric-total-revenue" class="text-xl font-serif font-medium text-maroon">₹0</span></div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Search client name or phone..." class="input-architectural text-xs py-1.5 bg-white max-w-sm">
+        <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Search client name or phone..."
+          class="input-architectural text-xs py-1.5 bg-white max-w-sm">
         <div class="flex items-center gap-2 text-xs">
-          <select id="admin-filter-status" onchange="renderAdminTable()" class="input-architectural text-xs py-1 px-3 w-auto bg-white">
-            <option value="ALL">All Statuses</option><option value="Confirmed">Confirmed</option><option value="Pending">Pending</option><option value="Completed">Completed</option>
+          <select id="admin-filter-status" onchange="renderAdminTable()"
+            class="input-architectural text-xs py-1 px-3 w-auto bg-white">
+            <option value="ALL">All Statuses</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
           </select>
-          <button onclick="resetToSampleBookings()" class="text-xs text-maroon font-semibold underline ml-2">Reset Samples</button>
+          <button onclick="resetToSampleBookings()" class="text-xs text-maroon font-semibold underline ml-2">Reset
+            Samples</button>
         </div>
       </div>
       <div class="overflow-x-auto flex-1 border border-maroon/15 rounded-[3px] bg-white">
         <table class="w-full text-left text-xs whitespace-nowrap">
           <thead class="bg-stone text-charcoal border-b border-maroon/15 uppercase tracking-wider text-[11px]">
-            <tr><th class="p-3">Booking ID</th><th class="p-3">Client Name</th><th class="p-3">Phone</th><th class="p-3">Event Date</th><th class="p-3">Slot</th><th class="p-3">Occasion</th><th class="p-3">Guests</th><th class="p-3">Est. Amount</th><th class="p-3">Status</th><th class="p-3 text-center">Actions</th></tr>
+            <tr>
+              <th class="p-3">Booking ID</th>
+              <th class="p-3">Client Name</th>
+              <th class="p-3">Phone</th>
+              <th class="p-3">Event Date</th>
+              <th class="p-3">Slot</th>
+              <th class="p-3">Occasion</th>
+              <th class="p-3">Guests</th>
+              <th class="p-3">Est. Amount</th>
+              <th class="p-3">Status</th>
+              <th class="p-3 text-center">Actions</th>
+            </tr>
           </thead>
           <tbody id="admin-bookings-tbody" class="divide-y divide-maroon/10 text-charcoal"></tbody>
         </table>
       </div>
-      <div class="mt-4 pt-3 border-t border-maroon/15 flex justify-end"><button onclick="closeAdminModal()" class="btn-boutique-outline text-xs py-1.5 px-4">Close Register</button></div>
+      <div class="mt-4 pt-3 border-t border-maroon/15 flex justify-end"><button onclick="closeAdminModal()"
+          class="btn-boutique-outline text-xs py-1.5 px-4">Close Register</button></div>
     </div>
   </div>
 
-  <div id="test-cases-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-overlay overflow-y-auto">
-    <div class="bg-alabaster border border-maroon/20 rounded-[4px] w-full max-w-5xl p-6 sm:p-8 my-8 max-h-[90vh] flex flex-col text-charcoal shadow-2xl">
+  <div id="test-cases-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-overlay overflow-y-auto">
+    <div
+      class="bg-alabaster border border-maroon/20 rounded-[4px] w-full max-w-5xl p-6 sm:p-8 my-8 max-h-[90vh] flex flex-col text-charcoal shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-maroon/15">
         <div>
           <h3 class="text-xl font-serif font-medium text-maroon">Academic Test Cases Verification Suite</h3>
           <p class="text-xs text-slateText">Project: Aadya AC Party Hall &bull; Developer: Tejash (CS &amp; IT)</p>
         </div>
         <div class="flex items-center gap-3">
-          <button onclick="runAutomatedTestCases()" id="btn-run-tests" class="btn-boutique-solid text-xs py-2 px-4 shadow"><i class="fa-solid fa-play mr-1.5 text-brass"></i> Auto-Run All Test Cases</button>
-          <button onclick="closeTestCasesModal()" class="text-slateText hover:text-maroon p-2 text-lg"><i class="fa-solid fa-xmark"></i></button>
+          <button onclick="runAutomatedTestCases()" id="btn-run-tests"
+            class="btn-boutique-solid text-xs py-2 px-4 shadow"><i class="fa-solid fa-play mr-1.5 text-brass"></i>
+            Auto-Run All Test Cases</button>
+          <button onclick="closeTestCasesModal()" class="text-slateText hover:text-maroon p-2 text-lg"><i
+              class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
-      <div class="my-4 p-3 rounded-[3px] bg-stone border border-maroon/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2"><span class="text-charcoal font-medium">Evaluation Status:</span><span id="test-summary-badge" class="micro-eyebrow">Ready For Execution</span></div>
+      <div
+        class="my-4 p-3 rounded-[3px] bg-stone border border-maroon/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2"><span class="text-charcoal font-medium">Evaluation Status:</span><span
+            id="test-summary-badge" class="micro-eyebrow">Ready For Execution</span></div>
         <span class="text-slateText">Marks Protected: <strong class="text-emerald-700">10 / 10 Marks</strong></span>
       </div>
       <div class="overflow-x-auto flex-1 border border-maroon/15 rounded-[3px] bg-white">
         <table class="w-full text-left text-xs">
           <thead class="bg-stone text-charcoal border-b border-maroon/15 uppercase text-[11px]">
-            <tr><th class="p-3 w-16">ID</th><th class="p-3">Test Scenario</th><th class="p-3">Input / Condition</th><th class="p-3">Expected Result</th><th class="p-3 w-28 text-center">Status</th></tr>
+            <tr>
+              <th class="p-3 w-16">ID</th>
+              <th class="p-3">Test Scenario</th>
+              <th class="p-3">Input / Condition</th>
+              <th class="p-3">Expected Result</th>
+              <th class="p-3 w-28 text-center">Status</th>
+            </tr>
           </thead>
           <tbody id="test-cases-tbody" class="divide-y divide-maroon/10 text-charcoal"></tbody>
         </table>
       </div>
-      <div class="mt-4 pt-3 border-t border-maroon/15 flex justify-end"><button onclick="closeTestCasesModal()" class="btn-boutique-outline text-xs py-1.5 px-4">Close Suite</button></div>
+      <div class="mt-4 pt-3 border-t border-maroon/15 flex justify-end"><button onclick="closeTestCasesModal()"
+          class="btn-boutique-outline text-xs py-1.5 px-4">Close Suite</button></div>
     </div>
   </div>
 
@@ -458,7 +562,7 @@
           out.textContent = JSON.stringify(data, null, 2);
           return;
         }
-      } catch (_) {}
+      } catch (_) { }
       out.textContent = JSON.stringify({
         status: "OK",
         service: "Aadya AC Party Hall API",
@@ -488,4 +592,5 @@
     });
   </script>
 </body>
+
 </html>
