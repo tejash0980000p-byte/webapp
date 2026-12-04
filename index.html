@@ -659,6 +659,9 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         saved.push({ name, event, rating, text });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        if (window.AadyaDB && typeof window.AadyaDB.supabaseInsert === "function") {
+          window.AadyaDB.supabaseInsert("reviews", { name, event, rating, text });
+        }
         const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
         const card = document.createElement("div");
         card.className = "bg-white p-6 rounded-[4px] border border-maroon/15 shadow-sm flex flex-col justify-between space-y-4";

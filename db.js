@@ -202,6 +202,16 @@ const AadyaDB = (() => {
     users.push(newUser);
     localStorage.setItem(KEYS.USERS, JSON.stringify(users));
 
+    // Sync new customer to Supabase
+    supabaseInsert("users", {
+      username: newUser.username,
+      full_name: newUser.full_name,
+      email: newUser.email,
+      phone: newUser.phone,
+      password_hash: newUser.password_hash,
+      role: newUser.role
+    });
+
     // Auto-login after registration
     const session = {
       id: newUser.id,
@@ -450,6 +460,26 @@ const AadyaDB = (() => {
     }
   }
 
+  const SUPABASE_URL = "https://irqrgrxekuuqyluizbni.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_AQwOU-08S07Bf5Jz_AOBgg_EGoXQ98g";
+
+  async function supabaseInsert(table, row) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(row)
+      });
+    } catch (err) {
+      console.warn("Supabase sync skipped:", err);
+    }
+  }
+
   return {
     SQL_SCHEMA,
     initTables,
@@ -461,7 +491,8 @@ const AadyaDB = (() => {
     logoutUser,
     sendNotificationAPI,
     runSQL,
-    renderAuthNavState
+    renderAuthNavState,
+    supabaseInsert
   };
 })();
 

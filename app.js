@@ -496,6 +496,18 @@ function handleBookingSubmission(event) {
 
   document.getElementById("receipt-content").innerHTML = receiptHTML;
   document.getElementById("booking-modal").classList.remove("hidden");
+  if (window.AadyaDB && typeof window.AadyaDB.supabaseInsert === "function") {
+    window.AadyaDB.supabaseInsert("bookings", {
+      booking_ref: newBooking.id,
+      customer_name: newBooking.name,
+      phone: newBooking.phone,
+      email: newBooking.email,
+      event_date: newBooking.date,
+      event_type: newBooking.eventType,
+      guests: Number(newBooking.guests) || 0,
+      estimated_cost: Number(newBooking.estimatedCost) || 0
+    });
+  }
   window.open(`https://wa.me/916363110941?text=${smsBody}`, "_blank");
 
   // Reset form
