@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Parse URL Parameters to prefill booking form across pages
 function initBookingFromQueryParams() {
   const params = new URLSearchParams(window.location.search);
-  
+
   if (params.has("date") && document.getElementById("cust-date")) {
     document.getElementById("cust-date").value = params.get("date");
   }
@@ -496,8 +496,8 @@ function handleBookingSubmission(event) {
 
   document.getElementById("receipt-content").innerHTML = receiptHTML;
   document.getElementById("booking-modal").classList.remove("hidden");
-  if (window.AadyaDB && typeof window.AadyaDB.supabaseInsert === "function") {
-    window.AadyaDB.supabaseInsert("bookings", {
+  if (window.AadyaSupabase && typeof window.AadyaSupabase.insert === "function") {
+    window.AadyaSupabase.insert("bookings", {
       booking_ref: newBooking.id,
       customer_name: newBooking.name,
       phone: newBooking.phone,
@@ -573,11 +573,11 @@ function renderAdminTable() {
   }
 
   tbody.innerHTML = filtered.map(b => {
-    const statusBadge = b.status === "Confirmed" 
+    const statusBadge = b.status === "Confirmed"
       ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Confirmed</span>'
       : b.status === "Pending"
-      ? '<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Pending</span>'
-      : '<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span>';
+        ? '<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Pending</span>'
+        : '<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span>';
 
     return `
       <tr class="hover:bg-stone/60 transition-colors">
@@ -842,7 +842,7 @@ function runAutomatedTestCases() {
       if (index === TEST_CASES.length - 1) {
         btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Re-Run All ${TEST_CASES.length} Test Cases`;
         btn.disabled = false;
-        
+
         const badge = document.getElementById("test-summary-badge");
         if (badge) {
           badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full font-bold text-[11px]";
