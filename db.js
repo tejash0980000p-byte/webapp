@@ -461,7 +461,7 @@ const AadyaDB = (() => {
   }
 
   const SUPABASE_URL = "https://irqrgrxekuuqyluizbni.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_AQwOU-08S07Bf5Jz_AOBgg_EGoXQ98g";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlycXJncnhla3V1cXlsdWl6Ym5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNjQ2OTMsImV4cCI6MjExMTk0MDY5M30.7PkEw2Htt6ipp4rpvUGB8oL0fGZ9na5Fn-Utps_c-yA";
 
   async function supabaseInsert(table, row) {
     try {
