@@ -178,13 +178,41 @@
               <input type="text" id="login-username" required placeholder="e.g. admin or customer" class="input-architectural">
             </div>
             <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">Password</label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal">Password</label>
+                <button type="button" onclick="showForgotForm()" class="text-[11px] font-semibold text-maroon hover:underline">
+                  Forgot Password?
+                </button>
+              </div>
               <input type="password" id="login-password" required placeholder="Enter your password" class="input-architectural">
             </div>
 
             <button type="submit" class="btn-boutique-solid w-full py-3 text-xs">
               <span>Sign In to Portal</span>
               <i class="fa-solid fa-arrow-right-long ml-1"></i>
+            </button>
+          </form>
+
+          <!-- FORGOT PASSWORD FORM -->
+          <form id="forgot-form" onsubmit="handleForgotSubmit(event)" class="hidden space-y-5">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">Username or Email</label>
+              <input type="text" id="forgot-identifier" required placeholder="Enter your username or email" class="input-architectural">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">New Password</label>
+              <input type="password" id="forgot-new-password" required minlength="4" placeholder="Min 4 characters" class="input-architectural">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-1.5">Confirm New Password</label>
+              <input type="password" id="forgot-confirm-password" required minlength="4" placeholder="Re-enter new password" class="input-architectural">
+            </div>
+            <button type="submit" class="btn-boutique-solid w-full py-3 text-xs">
+              <span>Reset Password</span>
+              <i class="fa-solid fa-key ml-1"></i>
+            </button>
+            <button type="button" onclick="hideForgotForm()" class="w-full text-center text-xs font-semibold text-slateText hover:text-maroon py-1">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back to Sign In
             </button>
           </form>
 
@@ -315,6 +343,39 @@
         formsCard.classList.remove("hidden");
       }
       AadyaDB.renderAuthNavState();
+    }
+
+    function showForgotForm() {
+      document.getElementById("login-form").classList.add("hidden");
+      document.getElementById("register-form").classList.add("hidden");
+      document.getElementById("forgot-form").classList.remove("hidden");
+      document.getElementById("auth-feedback").classList.add("hidden");
+    }
+
+    function hideForgotForm() {
+      document.getElementById("forgot-form").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
+      document.getElementById("auth-feedback").classList.add("hidden");
+    }
+
+    function handleForgotSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById("forgot-identifier").value;
+      const newPassword = document.getElementById("forgot-new-password").value;
+      const confirmPassword = document.getElementById("forgot-confirm-password").value;
+      if (newPassword !== confirmPassword) {
+        showAuthFeedback("Passwords do not match. Please try again.", true);
+        return;
+      }
+      const res = AadyaDB.resetPassword(identifier, newPassword);
+      if (!res.success) {
+        showAuthFeedback(res.error, true);
+        return;
+      }
+      document.getElementById("forgot-form").reset();
+      hideForgotForm();
+      document.getElementById("login-username").value = res.username;
+      showAuthFeedback(`Password updated for <strong>@${res.username}</strong>. You can now sign in.`, false);
     }
 
     function handleLoginSubmit(e) {

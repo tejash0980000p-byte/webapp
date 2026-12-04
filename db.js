@@ -217,6 +217,30 @@ const AadyaDB = (() => {
     return { success: true, user: session };
   }
 
+  // Reset password by username or email
+  function resetPassword(identifier, newPassword) {
+    initTables();
+    const cleanId = (identifier || "").trim().toLowerCase();
+    if (!cleanId) {
+      return { success: false, error: "Please enter your username or email." };
+    }
+    if (!newPassword || newPassword.length < 4) {
+      return { success: false, error: "New password must be at least 4 characters." };
+    }
+
+    const users = getTable("users");
+    const idx = users.findIndex(
+      u => u.username.toLowerCase() === cleanId || (u.email && u.email.toLowerCase() === cleanId)
+    );
+    if (idx === -1) {
+      return { success: false, error: `No account found matching '${cleanId}'.` };
+    }
+
+    users[idx].password_hash = hashPassword(newPassword);
+    saveTable("users", users);
+    return { success: true, username: users[idx].username };
+  }
+
   // Login using username and password
   function loginUser(username, password) {
     initTables();
@@ -246,6 +270,30 @@ const AadyaDB = (() => {
     localStorage.setItem(KEYS.SESSION, JSON.stringify(session));
 
     return { success: true, user: session };
+  }
+
+  // Reset password by username or email
+  function resetPassword(identifier, newPassword) {
+    initTables();
+    const cleanId = (identifier || "").trim().toLowerCase();
+    if (!cleanId) {
+      return { success: false, error: "Please enter your username or email." };
+    }
+    if (!newPassword || newPassword.length < 4) {
+      return { success: false, error: "New password must be at least 4 characters." };
+    }
+
+    const users = getTable("users");
+    const idx = users.findIndex(
+      u => u.username.toLowerCase() === cleanId || (u.email && u.email.toLowerCase() === cleanId)
+    );
+    if (idx === -1) {
+      return { success: false, error: `No account found matching '${cleanId}'.` };
+    }
+
+    users[idx].password_hash = hashPassword(newPassword);
+    saveTable("users", users);
+    return { success: true, username: users[idx].username };
   }
 
   function getSession() {
@@ -408,6 +456,7 @@ const AadyaDB = (() => {
     getTable,
     registerUser,
     loginUser,
+    resetPassword,
     getSession,
     logoutUser,
     sendNotificationAPI,
