@@ -422,7 +422,7 @@ function handleBookingSubmission(event) {
 
   // Prepend to bookings array
   bookings.unshift(newBooking);
-  localStorage.setItem("aadyas_bookings", JSON.stringify(bookings));
+  // Bookings are stored in Supabase only (no localStorage persistence)
 
   // Trigger Email & SMS REST API Notifications asynchronously
   if (typeof AadyaDB !== "undefined") {
@@ -502,7 +502,7 @@ function handleBookingSubmission(event) {
       customer_name: newBooking.name,
       phone: newBooking.phone,
       email: newBooking.email,
-      event_date: newBooking.date,
+      event_date: newBooking.eventDate,
       event_type: newBooking.eventType,
       guests: Number(newBooking.guests) || 0,
       estimated_cost: Number(newBooking.estimatedCost) || 0
@@ -611,7 +611,7 @@ function toggleBookingStatus(bookingId) {
     else if (item.status === "Completed") item.status = "Pending";
     else item.status = "Confirmed";
 
-    localStorage.setItem("aadyas_bookings", JSON.stringify(bookings));
+    // Bookings are stored in Supabase only (no localStorage persistence)
     renderAdminTable();
   }
 }
@@ -620,7 +620,7 @@ function toggleBookingStatus(bookingId) {
 function deleteBooking(bookingId) {
   if (confirm(`Are you sure you want to delete booking ${bookingId}?`)) {
     bookings = bookings.filter(b => b.id !== bookingId);
-    localStorage.setItem("aadyas_bookings", JSON.stringify(bookings));
+    // Bookings are stored in Supabase only (no localStorage persistence)
     renderAdminTable();
   }
 }
@@ -629,7 +629,7 @@ function deleteBooking(bookingId) {
 function resetToSampleBookings() {
   if (confirm("Reset to default sample bookings for demonstration?")) {
     bookings = [...DEFAULT_BOOKINGS];
-    localStorage.setItem("aadyas_bookings", JSON.stringify(bookings));
+    // Bookings are stored in Supabase only (no localStorage persistence)
     renderAdminTable();
   }
 }
