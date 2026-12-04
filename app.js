@@ -508,7 +508,6 @@ function handleBookingSubmission(event) {
       estimated_cost: Number(newBooking.estimatedCost) || 0
     });
   }
-  window.open(`https://wa.me/916363110941?text=${smsBody}`, "_blank");
 
   // Reset form
   document.getElementById("booking-form").reset();
