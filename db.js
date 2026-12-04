@@ -465,8 +465,9 @@ const AadyaDB = (() => {
 
   async function supabaseInsert(table, row) {
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
         method: "POST",
+        keepalive: true,
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_KEY,
@@ -475,6 +476,10 @@ const AadyaDB = (() => {
         },
         body: JSON.stringify(row)
       });
+      if (!res.ok) {
+        const errText = await res.text();
+        console.error("Supabase insert failed:", table, res.status, errText);
+      }
     } catch (err) {
       console.warn("Supabase sync skipped:", err);
     }
